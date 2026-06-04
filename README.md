@@ -1,5 +1,5 @@
 # Latex-template_for_NJU-courses-final
-南京大学《移动网络新技术》期末课程报告Latex模版，仅供学习参考使用。
+南京大学《移动网络新技术》期末课程报告 Latex 模版，仅供学习参考使用。
 
 ## 使用说明
 
