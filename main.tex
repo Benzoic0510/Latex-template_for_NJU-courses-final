@@ -1,0 +1,279 @@
+\documentclass[UTF8,a4paper,zihao=-4]{ctexart}
+
+% ==============================页面设置==============================
+\usepackage{geometry}
+\geometry{
+  left=2.6cm,
+  right=2.6cm,
+  top=2.5cm,
+  bottom=2.5cm,
+  headheight=15pt,
+  headsep=0.7cm,
+  footskip=1.0cm
+}
+
+% ==============================字体设置==============================
+\setCJKmainfont{SimSun}[
+  BoldFont=SimHei,
+  ItalicFont=KaiTi
+]
+\setCJKsansfont{SimHei}
+\setCJKmonofont{FangSong}
+
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+
+% ==============================常用宏包==============================
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{amsmath,amssymb}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{setspace}
+\usepackage{tikz}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{indentfirst}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usetikzlibrary{arrows.meta,positioning,fit}
+
+% ==============================基础格式==============================
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\setstretch{1.3}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\AtBeginDocument{\songti\zihao{-4}}
+
+\setlist[itemize]{
+  leftmargin=3em,
+  itemsep=0.2em,
+  topsep=0.3em,
+  parsep=0pt
+}
+
+\hypersetup{
+  colorlinks=false,
+  pdfborder={0 0 0}
+}
+
+\captionsetup{
+  font={small,stretch=1.15},
+  labelfont=bf,
+  labelsep=quad,
+  justification=centering
+}
+
+% ==============================论文信息==============================
+\newcommand{\reporttitle}{课程报告题目}
+\newcommand{\reportsubtitle}{南京大学课程期末报告}
+\newcommand{\studentname}{姓名}
+\newcommand{\studentid}{学号}
+\newcommand{\studentcollege}{学院}
+\newcommand{\coursename}{课程名称}
+\newcommand{\reportdate}{20xx年x月x日}
+
+% ==============================页眉页脚==============================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\songti\zihao{5} \reporttitle}
+\fancyfoot[C]{\songti\zihao{5}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\songti\zihao{5}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% ==============================标题格式==============================
+\titleformat{\section}
+  {\heiti\zihao{4}}
+  {\thesection}
+  {0.8em}
+  {}
+
+\titleformat{\subsection}
+  {\heiti\zihao{-4}}
+  {\thesubsection}
+  {0.8em}
+  {}
+
+\titleformat{\subsubsection}
+  {\heiti\zihao{-4}}
+  {\thesubsubsection}
+  {0.8em}
+  {}
+
+\titlespacing*{\section}{0pt}{1.0em}{0.5em}
+\titlespacing*{\subsection}{0pt}{0.85em}{0.35em}
+\titlespacing*{\subsubsection}{0pt}{0.65em}{0.25em}
+
+% ==============================目录格式==============================
+\renewcommand{\contentsname}{目\quad 录}
+\renewcommand{\cfttoctitlefont}{\hfill\heiti\zihao{3}}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecfont}{\songti}
+\renewcommand{\cftsecpagefont}{\songti}
+\renewcommand{\cftsubsecfont}{\songti\zihao{-4}}
+\renewcommand{\cftsubsecpagefont}{\songti\zihao{-4}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{1.2em}
+\setlength{\cftbeforesecskip}{0.35em}
+\setlength{\cftbeforesubsecskip}{0.1em}
+
+% ==============================封面命令==============================
+\newcommand{\makemytitle}{
+\begin{titlepage}
+    \centering
+
+    \vspace*{\fill}
+    \begin{minipage}{\textwidth}
+    \centering
+
+    {\heiti\zihao{0} \reporttitle\par}
+
+    \vspace{0.8cm}
+    {\songti\zihao{-2} \reportsubtitle\par}
+
+    \vspace{1.5cm}
+
+    {\songti\zihao{3}
+    \begin{tabular}{r@{\quad}c}
+        姓\quad \quad 名： & \underline{\makebox[6.5cm][c]{\studentname}} \\[0.7em]
+        学\quad \quad 号： & \underline{\makebox[6.5cm][c]{\studentid}} \\[0.7em]
+        学\quad \quad 院： & \underline{\makebox[6.5cm][c]{\studentcollege}} \\[0.7em]
+        课程名称： & \underline{\makebox[6.5cm][c]{\coursename}}
+    \end{tabular}
+    }
+
+    \vspace{1.25cm}
+
+    {\songti\zihao{3} \reportdate\par}
+    \end{minipage}
+    \vspace*{\fill}
+
+\end{titlepage}
+}
+
+% ==============================摘要环境==============================
+\newenvironment{myabstract}{
+    \clearpage
+    \thispagestyle{plain}
+    \begin{center}
+        {\heiti\zihao{3} 摘\quad 要}
+    \end{center}
+    \vspace{0.6em}
+    \songti\zihao{-4}
+}{
+    \vspace{0.8em}
+}
+
+% ==============================正文开始==============================
+\begin{document}
+
+\makemytitle
+
+\begin{myabstract}
+这里填写摘要内容。摘要应简要说明研究背景、主要内容、研究方法和结论，通常控制在一段以内。
+
+\vspace{1em}
+\noindent\heiti 关键词：\songti 关键词一；关键词二；关键词三
+\end{myabstract}
+
+\thispagestyle{plain}
+\vspace{0.3cm}
+\tableofcontents
+
+\clearpage
+\setcounter{page}{1}
+
+\section{引言}
+
+这里填写引言内容。引言通常说明研究背景、问题意义、本文主题和文章结构。
+
+\section{相关研究综述}
+
+这里填写相关研究综述内容。正文引用文献示例为\cite{ref1,ref2}。
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{示例表格}
+\label{tab:example}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{C{2.6cm} C{2.2cm} Y}
+\toprule
+类别 & 代表内容 & 说明 \\
+\midrule
+类别一 & 内容一 & 这里填写说明文字。 \\
+类别二 & 内容二 & 这里填写说明文字。 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{核心技术分析}
+
+\subsection{技术点一}
+
+这里填写技术点一。公式示例如下：
+\[
+E = mc^2
+\]
+
+\subsection{技术点二}
+
+这里填写技术点二。图\ref{fig:example}给出一个简单示意。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    box/.style={draw, rounded corners, align=center, minimum width=3.2cm, minimum height=1.0cm}
+]
+\node[box] (a) at (0,0) {模块一};
+\node[box] (b) at (4,0) {模块二};
+\node[box] (c) at (2,-1.8) {处理结果};
+\draw[->] (a) -- (b);
+\draw[->] (a) -- (c);
+\draw[->] (b) -- (c);
+\end{tikzpicture}
+\caption{示例系统架构图}
+\label{fig:example}
+\end{figure}
+
+\section{存在问题与未来方向}
+
+这里填写存在问题与未来方向。
+
+\section{总结}
+
+这里填写总结内容。
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{ref1}
+作者.
+文献题名[J].
+期刊名, 年份, 卷(期): 页码.
+
+\bibitem{ref2}
+Author A, Author B.
+Title of the paper[J].
+Journal Name, Year, Volume(Issue): Pages.
+
+\end{thebibliography}
+
+\end{document}
